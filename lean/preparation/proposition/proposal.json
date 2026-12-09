@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $n$ and $k$, let $\\phi\\colon\\{0,1\\}^n\\to\\{0,1\\}$ be a Boolean local rule. A cell of the lifted automaton on $\\mathbb Z$ contains a Boolean function of $k$ inputs.",
+      "id": "domains-and-witness",
+      "lean_fragment": "∃ (n : ℕ) (φ : CastronuovoLine.LocalRule n) (k : ℕ),\n    0 < n ∧ 0 < k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each step, apply $\\phi$ pointwise to the letters at $n$ consecutive sites in increasing order, starting at $i-\\lfloor(n-1)/2\\rfloor$ to update site $i$.",
+      "id": "ordered-line-lift",
+      "lean_fragment": "  (j.val : ℤ) - ((n - 1) / 2 : ℕ)\n\n/-- The lift applies the local rule pointwise to the letters in the neighborhood. -/\ndef CastronuovoLine.lineStep {n k : ℕ} (φ : CastronuovoLine.LocalRule n)\n    (P : CastronuovoLine.Configuration k) : CastronuovoLine.Configuration k :=\n  fun i u => φ (fun j => P (i + CastronuovoLine.offset j) u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A line seed starts with only the two constant functions and the $k$ coordinate projections, and equals a single constant function at all but finitely many sites.",
+      "id": "line-seed",
+      "lean_fragment": "  f = CastronuovoLine.constantLetter false ∨ f = CastronuovoLine.constantLetter true ∨\n    ∃ j : Fin k, f = CastronuovoLine.projection j\n\ndef CastronuovoLine.LineSeed {k : ℕ} (P : CastronuovoLine.Configuration k) : Prop :=\n  (∀ i, CastronuovoLine.InSeedAlphabet (P i)) ∧\n    ∃ γ : Bool, {i | P i ≠ CastronuovoLine.constantLetter γ}.Finite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A seed is simple if each projection occurs exactly once.",
+      "id": "simple-seed",
+      "lean_fragment": "∀ j : Fin k, ∃! i : ℤ, P i = CastronuovoLine.projection j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A seed is complete if every $k$-input Boolean function occurs as an entire letter at some site and some time $t\\ge 0$ of its orbit.",
+      "id": "orbit-completeness",
+      "lean_fragment": "{f | ∃ i : ℤ, ∃ t : ℕ, CastronuovoLine.orbit F t P i = f} = Set.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "That is, the rule admits a complete line seed and every simple line seed for the same rule and input count is incomplete.",
+      "id": "unrestricted-existence",
+      "lean_fragment": "∃ P : CastronuovoLine.Configuration k,\n    CastronuovoLine.LineSeed P ∧ CastronuovoLine.Complete (CastronuovoLine.lineStep φ) P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist $n,k$ and one rule $\\phi$ of arity $n$ that is $k$-universal but fails to be strongly $k$-universal? That is, the rule admits a complete line seed and every simple line seed for the same rule and input count is incomplete.",
+      "id": "negative-strong-clause",
+      "lean_fragment": "def CastronuovoLine.StronglyUniversal {n : ℕ} (φ : CastronuovoLine.LocalRule n) (k : ℕ) : Prop :=\n  ∃ P : CastronuovoLine.Configuration k,\n    CastronuovoLine.LineSeed P ∧ CastronuovoLine.Simple P ∧\n      CastronuovoLine.Complete (CastronuovoLine.lineStep φ) P\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (φ : CastronuovoLine.LocalRule n) (k : ℕ),\n    0 < n ∧ 0 < k ∧ CastronuovoLine.Universal φ k ∧ ¬ CastronuovoLine.StronglyUniversal φ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf4321e1db54f5d799b1e60909f79a12cea58371",
+  "reading": {
+    "en": {
+      "contribution": "The four-input rule ¬a ∧ ((b ∧ ¬c) ∨ d) at k = 2 has a complete unrestricted line seed. Its parity-dependent order excludes XOR along every simple line orbit.",
+      "credit": "Niccolò Castronuovo, Alberto Dennunzio, and Luciano Margara posed Question 5.6 in arXiv:2610.34096v1, §5, p. 24. TrureTuring proves an affirmative answer in the fixed theorem CastronuovoSeeds.question_5_6 at revision 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "The question asks whether repeating input projections can enlarge the class of rules whose single orbit realizes all Boolean functions of a fixed number of inputs.",
+      "statement": "For positive integers $n$ and $k$, let $\\phi\\colon\\{0,1\\}^n\\to\\{0,1\\}$ be a Boolean local rule. A cell of the lifted automaton on $\\mathbb Z$ contains a Boolean function of $k$ inputs. At each step, apply $\\phi$ pointwise to the letters at $n$ consecutive sites in increasing order, starting at $i-\\lfloor(n-1)/2\\rfloor$ to update site $i$.\n\nA line seed starts with only the two constant functions and the $k$ coordinate projections, and equals a single constant function at all but finitely many sites. A seed is simple if each projection occurs exactly once. A seed is complete if every $k$-input Boolean function occurs as an entire letter at some site and some time $t\\ge 0$ of its orbit.\n\nDo there exist $n,k$ and one rule $\\phi$ of arity $n$ that is $k$-universal but fails to be strongly $k$-universal? That is, the rule admits a complete line seed and every simple line seed for the same rule and input count is incomplete.",
+      "title": "Castronuovo–Dennunzio–Margara Question 5.6 on separating universality from strong universality"
+    },
+    "zh": {
+      "contribution": "四元规则 ¬a ∧ ((b ∧ ¬c) ∨ d) 在二输入情形有一个完备直线种子。按格点奇偶性定义的序关系保证任意简单直线种子的轨道都不会出现异或函数。",
+      "credit": "Niccolò Castronuovo、Alberto Dennunzio 和 Luciano Margara 在 arXiv:2610.34096v1 第 5 节第 24 页提出问题 5.6。肯定解答归功于 TrureTuring 在提交 837f9c718ae0607cf45876459311ba4677717d22 的 CastronuovoSeeds.question_5_6。",
+      "motivation": "题目询问，在单个初始种子中允许重复坐标投影，能否扩大沿一条轨道实现固定输入数的全部布尔函数的规则类别。",
+      "statement": "设 $n,k$ 为正整数，$\\phi\\colon\\{0,1\\}^n\\to\\{0,1\\}$ 为布尔局部规则。整数线 $\\mathbb Z$ 上提升后的元胞自动机以 $k$ 输入布尔函数作为格点上的符号。每一步更新格点 $i$ 时，从 $i-\\lfloor(n-1)/2\\rfloor$ 起按格点递增顺序取连续 $n$ 个符号，逐个输入赋值应用 $\\phi$。\n\n线种子在初始时刻只使用两个常函数和 $k$ 个坐标投影，且除有限多个格点外均为同一个常函数。若每个投影恰出现一次，称种子为简单种子。若每个 $k$ 输入布尔函数都在该种子的轨道上某个格点和某个时刻 $t\\ge 0$ 作为完整的符号出现，称种子为完备种子。\n\n是否存在 $n,k$ 及一个 $n$ 元规则 $\\phi$，使它具有 $k$-普适性而不具有强 $k$-普适性？也就是说，该规则有一个完备线种子，而对于同一规则和同一输入数，所有简单线种子都不完备。",
+      "title": "Castronuovo–Dennunzio–Margara 问题 5.6：普适性与强普适性能否分离"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-095113-8211-CastronuovoDennunzioMargara56LineUniversality",
+  "review_scope": {
+    "boundary_cases": "Both background constants are available. The window is correctly right-heavy for even arity and includes the updated site at n = 1. Completeness includes time zero and imposes no cutoff.",
+    "correspondence": {
+      "conclusion": "For the same chosen rule and input count, there exists a complete line seed and every simple line seed is incomplete.",
+      "correspondence": "The offset j − ⌊(n−1)/2⌋ enumerates the same n sites as the paper. The Lean seed and simple predicates encode the alphabet, background, and exact projection multiplicity. Set equality expresses realization of every whole function at a site and time on one orbit.",
+      "definitions": "Equation (2) and Definition 2.2 give the ordered local window and pointwise lift on ℤ. Definitions 2.10–2.13 give line seeds, simplicity, orbit completeness, and both universality predicates.",
+      "hypotheses": "The local rule has positive finite arity and the input count is positive. Line seeds use only constants and projections and have finite deviations from one constant background.",
+      "reviewer": "site-review-RK6NR6BeD-hvy5wzE0_FxXe6gKLv8iUPa-c6LzxxGy4",
+      "scope": "The frozen target covers all of Question 5.6. Question 5.9 separately asks for a complete simple cyclic seed and shares the failure of simple line completeness. The original paper poses Question 5.6 and the affirmative solution is credited to the fixed TrureTuring declaration.",
+      "source_statement": "Question 5.6 on printed p. 24 asks for a Boolean local rule and an integer k that is k-universal and fails strong k-universality. Definition 2.10 fixes k ≥ 1."
+    },
+    "dependencies": "The frozen target imports Mathlib.Data.Set.Finite.Basic. Solution.lean imports Target and the fixed TrureTuring CastronuovoSeeds module, whose line definitions reduce to those in the frozen target.",
+    "domains": "Positive natural n and k, Boolean functions of n or k inputs indexed by Fin, configurations on ℤ, and natural time starting at zero.",
+    "nonvacuity": "The fixed theorem witnesses n = 4 and k = 2, certifies all sixteen two-input letters along one unrestricted line orbit, and excludes the XOR letter for every simple line seed, a nonempty class.",
+    "preparer": "site-publication-cf4321e1db54f5d799b1e60909f79a12cea58371",
+    "reviewer": "site-review-RK6NR6BeD-hvy5wzE0_FxXe6gKLv8iUPa-c6LzxxGy4",
+    "source_sha256": "86f2e166c4b259145b75d87cee4f80415e2d34570ef229b59b92147e96a1a600",
+    "target_digest": "86762aeeb3d238102b4400ba0a9d6170e046175510965de3c58ce58e4190f790"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Niccolò Castronuovo",
+      "Alberto Dennunzio",
+      "Luciano Margara"
+    ],
+    "locator": "§5, Question 5.6 (“Simple versus unrestricted completeness”), printed p. 24.",
+    "path": "README.md",
+    "prior_credit": "Castronuovo, Dennunzio, and Margara pose this question in arXiv:2610.34096v1. TrureTuring proves an affirmative answer with a four-input local rule at k = 2 in the pinned theorem CastronuovoSeeds.question_5_6.",
+    "revision": "cf4321e1db54f5d799b1e60909f79a12cea58371",
+    "sha256": "86f2e166c4b259145b75d87cee4f80415e2d34570ef229b59b92147e96a1a600"
+  },
+  "source_digest": "86f2e166c4b259145b75d87cee4f80415e2d34570ef229b59b92147e96a1a600",
+  "sources": {
+    "README.md": {
+      "sha256": "86f2e166c4b259145b75d87cee4f80415e2d34570ef229b59b92147e96a1a600"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Finite.Basic\n\nabbrev CastronuovoLine.Inputs (k : ℕ) := Fin k → Bool\nabbrev CastronuovoLine.Letter (k : ℕ) := CastronuovoLine.Inputs k → Bool\nabbrev CastronuovoLine.LocalRule (n : ℕ) := (Fin n → Bool) → Bool\nabbrev CastronuovoLine.Configuration (k : ℕ) := ℤ → CastronuovoLine.Letter k\n\ndef CastronuovoLine.constantLetter {k : ℕ} (b : Bool) : CastronuovoLine.Letter k :=\n  fun _ => b\n\ndef CastronuovoLine.projection {k : ℕ} (j : Fin k) : CastronuovoLine.Letter k :=\n  fun u => u j\n\n/-- The neighborhood starts at offset `-⌊(n - 1)/2⌋`, in increasing site order. -/\ndef CastronuovoLine.offset {n : ℕ} (j : Fin n) : ℤ :=\n  (j.val : ℤ) - ((n - 1) / 2 : ℕ)\n\n/-- The lift applies the local rule pointwise to the letters in the neighborhood. -/\ndef CastronuovoLine.lineStep {n k : ℕ} (φ : CastronuovoLine.LocalRule n)\n    (P : CastronuovoLine.Configuration k) : CastronuovoLine.Configuration k :=\n  fun i u => φ (fun j => P (i + CastronuovoLine.offset j) u)\n\ndef CastronuovoLine.orbit {C : Type} (F : C → C) : ℕ → C → C\n  | 0, P => P\n  | t + 1, P => F (orbit F t P)\n\n/-- The seed alphabet consists of the constants and the coordinate projections. -/\ndef CastronuovoLine.InSeedAlphabet {k : ℕ} (f : CastronuovoLine.Letter k) : Prop :=\n  f = CastronuovoLine.constantLetter false ∨ f = CastronuovoLine.constantLetter true ∨\n    ∃ j : Fin k, f = CastronuovoLine.projection j\n\ndef CastronuovoLine.LineSeed {k : ℕ} (P : CastronuovoLine.Configuration k) : Prop :=\n  (∀ i, CastronuovoLine.InSeedAlphabet (P i)) ∧\n    ∃ γ : Bool, {i | P i ≠ CastronuovoLine.constantLetter γ}.Finite\n\ndef CastronuovoLine.Simple {k : ℕ} (P : CastronuovoLine.Configuration k) : Prop :=\n  ∀ j : Fin k, ∃! i : ℤ, P i = CastronuovoLine.projection j\n\n/-- Every Boolean function of the inputs is a letter somewhere on the orbit. -/\ndef CastronuovoLine.Complete {k : ℕ}\n    (F : CastronuovoLine.Configuration k → CastronuovoLine.Configuration k)\n    (P : CastronuovoLine.Configuration k) : Prop :=\n  {f | ∃ i : ℤ, ∃ t : ℕ, CastronuovoLine.orbit F t P i = f} = Set.univ\n\ndef CastronuovoLine.Universal {n : ℕ} (φ : CastronuovoLine.LocalRule n) (k : ℕ) : Prop :=\n  ∃ P : CastronuovoLine.Configuration k,\n    CastronuovoLine.LineSeed P ∧ CastronuovoLine.Complete (CastronuovoLine.lineStep φ) P\n\ndef CastronuovoLine.StronglyUniversal {n : ℕ} (φ : CastronuovoLine.LocalRule n) (k : ℕ) : Prop :=\n  ∃ P : CastronuovoLine.Configuration k,\n    CastronuovoLine.LineSeed P ∧ CastronuovoLine.Simple P ∧\n      CastronuovoLine.Complete (CastronuovoLine.lineStep φ) P\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (φ : CastronuovoLine.LocalRule n) (k : ℕ),\n    0 < n ∧ 0 < k ∧ CastronuovoLine.Universal φ k ∧ ¬ CastronuovoLine.StronglyUniversal φ k\n",
+    "state": "preparing",
+    "target_digest": "86762aeeb3d238102b4400ba0a9d6170e046175510965de3c58ce58e4190f790"
+  },
+  "target_id": "proposition"
+}
