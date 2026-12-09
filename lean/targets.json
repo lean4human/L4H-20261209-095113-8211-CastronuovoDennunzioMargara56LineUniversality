@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-095113-8211-CastronuovoDennunzioMargara56LineUniversality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $n$ and $k$, let $\\phi\\colon\\{0,1\\}^n\\to\\{0,1\\}$ be a Boolean local rule. A cell of the lifted automaton on $\\mathbb Z$ contains a Boolean function of $k$ inputs. At each step, apply $\\phi$ pointwise to the letters at $n$ consecutive sites in increasing order, starting at $i-\\lfloor(n-1)/2\\rfloor$ to update site $i$.\n\nA line seed starts with only the two constant functions and the $k$ coordinate projections, and equals a single constant function at all but finitely many sites. A seed is simple if each projection occurs exactly once. A seed is complete if every $k$-input Boolean function occurs as an entire letter at some site and some time $t\\ge 0$ of its orbit.\n\nDo there exist $n,k$ and one rule $\\phi$ of arity $n$ that is $k$-universal but fails to be strongly $k$-universal? That is, the rule admits a complete line seed and every simple line seed for the same rule and input count is incomplete.",
+          "title": "Castronuovo–Dennunzio–Margara Question 5.6 on separating universality from strong universality",
+          "value": "This asks whether repeating input projections in one initial configuration can strictly enlarge the class of rules that realize every Boolean function of a fixed number of inputs along a single orbit."
+        },
+        "zh": {
+          "statement": "设 $n,k$ 为正整数，$\\phi\\colon\\{0,1\\}^n\\to\\{0,1\\}$ 为布尔局部规则。整数线 $\\mathbb Z$ 上提升后的元胞自动机以 $k$ 输入布尔函数作为格点上的符号。每一步更新格点 $i$ 时，从 $i-\\lfloor(n-1)/2\\rfloor$ 起按格点递增顺序取连续 $n$ 个符号，逐个输入赋值应用 $\\phi$。\n\n线种子在初始时刻只使用两个常函数和 $k$ 个坐标投影，且除有限多个格点外均为同一个常函数。若每个投影恰出现一次，称种子为简单种子。若每个 $k$ 输入布尔函数都在该种子的轨道上某个格点和某个时刻 $t\\ge 0$ 作为完整的符号出现，称种子为完备种子。\n\n是否存在 $n,k$ 及一个 $n$ 元规则 $\\phi$，使它具有 $k$-普适性而不具有强 $k$-普适性？也就是说，该规则有一个完备线种子，而对于同一规则和同一输入数，所有简单线种子都不完备。",
+          "title": "Castronuovo–Dennunzio–Margara 问题 5.6：普适性与强普适性能否分离",
+          "value": "这个问题检验在同一个初始配置中重复投影，能否严格扩大可在单条轨道上实现固定输入数的所有布尔函数的局部规则类别。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Niccolò Castronuovo",
+          "Alberto Dennunzio",
+          "Luciano Margara"
+        ],
+        "locator": "§5, Question 5.6 (“Simple versus unrestricted completeness”), printed p. 24.",
+        "path": "README.md",
+        "prior_credit": "Castronuovo, Dennunzio, and Margara pose this question in arXiv:2610.34096v1. TrureTuring proves an affirmative answer with a four-input local rule at k = 2 in the pinned theorem CastronuovoSeeds.question_5_6.",
+        "revision": "cf4321e1db54f5d799b1e60909f79a12cea58371",
+        "sha256": "86f2e166c4b259145b75d87cee4f80415e2d34570ef229b59b92147e96a1a600"
+      },
+      "state": "preparing",
+      "target_digest": "86762aeeb3d238102b4400ba0a9d6170e046175510965de3c58ce58e4190f790"
+    }
+  }
 }
