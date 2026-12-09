@@ -24,6 +24,30 @@
           "value": "这个问题检验在同一个初始配置中重复投影，能否严格扩大可在单条轨道上实现固定输入数的所有布尔函数的局部规则类别。"
         }
       },
+      "review": {
+        "boundary_cases": "Both background constants are available. The window is correctly right-heavy for even arity and includes the updated site at n = 1. Completeness includes time zero and imposes no cutoff.",
+        "correspondence": {
+          "conclusion": "For the same chosen rule and input count, there exists a complete line seed and every simple line seed is incomplete.",
+          "correspondence": "The offset j − ⌊(n−1)/2⌋ enumerates the same n sites as the paper. The Lean seed and simple predicates encode the alphabet, background, and exact projection multiplicity. Set equality expresses realization of every whole function at a site and time on one orbit.",
+          "definitions": "Equation (2) and Definition 2.2 give the ordered local window and pointwise lift on ℤ. Definitions 2.10–2.13 give line seeds, simplicity, orbit completeness, and both universality predicates.",
+          "hypotheses": "The local rule has positive finite arity and the input count is positive. Line seeds use only constants and projections and have finite deviations from one constant background.",
+          "reviewer": "site-review-RK6NR6BeD-hvy5wzE0_FxXe6gKLv8iUPa-c6LzxxGy4",
+          "scope": "The frozen target covers all of Question 5.6. Question 5.9 separately asks for a complete simple cyclic seed and shares the failure of simple line completeness. The original paper poses Question 5.6 and the affirmative solution is credited to the fixed TrureTuring declaration.",
+          "source_statement": "Question 5.6 on printed p. 24 asks for a Boolean local rule and an integer k that is k-universal and fails strong k-universality. Definition 2.10 fixes k ≥ 1."
+        },
+        "dependencies": "The frozen target imports Mathlib.Data.Set.Finite.Basic. Solution.lean imports Target and the fixed TrureTuring CastronuovoSeeds module, whose line definitions reduce to those in the frozen target.",
+        "domains": "Positive natural n and k, Boolean functions of n or k inputs indexed by Fin, configurations on ℤ, and natural time starting at zero.",
+        "evidence": {
+          "audit_sha256": "d4616bca9f6d96141b7368159d0978a1fbfe5e7a46d041377f8f8167273e08e9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d21330ae6f06c8188ce3f29fd0b8de85a53f73d785a025b395ed0d17ada8ccfb"
+        },
+        "nonvacuity": "The fixed theorem witnesses n = 4 and k = 2, certifies all sixteen two-input letters along one unrestricted line orbit, and excludes the XOR letter for every simple line seed, a nonempty class.",
+        "preparer": "site-publication-cf4321e1db54f5d799b1e60909f79a12cea58371",
+        "reviewer": "site-review-RK6NR6BeD-hvy5wzE0_FxXe6gKLv8iUPa-c6LzxxGy4",
+        "source_sha256": "86f2e166c4b259145b75d87cee4f80415e2d34570ef229b59b92147e96a1a600",
+        "target_digest": "86762aeeb3d238102b4400ba0a9d6170e046175510965de3c58ce58e4190f790"
+      },
       "source": {
         "authors": [
           "Niccolò Castronuovo",
@@ -36,7 +60,7 @@
         "revision": "cf4321e1db54f5d799b1e60909f79a12cea58371",
         "sha256": "86f2e166c4b259145b75d87cee4f80415e2d34570ef229b59b92147e96a1a600"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "86762aeeb3d238102b4400ba0a9d6170e046175510965de3c58ce58e4190f790"
     }
   }

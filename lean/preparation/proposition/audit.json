@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The unary local rule domain and the one-input letter domain are included. Zero arity and zero input count are excluded explicitly.",
+      "clause": "domains-and-witness",
+      "conclusion": "The target asks for existence over all positive arities and input counts, with the line built into the configuration type.",
+      "definitions": "Fin n and Fin k index Boolean rule arguments and Boolean input assignments. A letter maps an entire input assignment to Bool.",
+      "dependencies": "The modeled domains use Lean natural and integer numbers, Fin, Bool, and ordinary total function types.",
+      "hypotheses": "The strict inequalities enforce positive arity and positive input count under the same existential binders that choose the rule.",
+      "nonvacuity": "Positive index types and Boolean rules exist, and the pinned proof supplies the concrete outer witnesses n = 4 and k = 2.",
+      "quantifiers": "The three outer existential binders choose one arity n, one rule of that arity, and one input count k, shared by both universality clauses.",
+      "scope_and_credit": "The Boolean function spaces and line dynamics are introduced in §§2.1–2.2, pp. 7–8. The existential separation is the three paper authors’ Question 5.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the window consists of the updated site. For n = 4 the offsets are −1, 0, 1, 2 and retain the paper’s even-arity orientation.",
+      "clause": "ordered-line-lift",
+      "conclusion": "The expression constructs one synchronous successor configuration by applying the pointwise lift on the ordered integer-line window.",
+      "definitions": "The position i + j − ⌊(n−1)/2⌋ increases with j. Every neighbor is evaluated at the same input u before the local rule is applied.",
+      "dependencies": "The lift uses integer addition and subtraction, natural division for the left radius, and evaluation of function-valued letters.",
+      "hypotheses": "For n ≥ 1 the paper’s left radius ⌈n/2⌉−1 equals ⌊(n−1)/2⌋ and the last offset equals its right radius ⌊n/2⌋.",
+      "nonvacuity": "With n = 4 the two-input witness uses exactly those four ordered offsets, and the total integer line supplies each neighbor.",
+      "quantifiers": "The lambda for every integer site i and input assignment u supplies the rule with one Boolean value for each j in Fin n.",
+      "scope_and_credit": "The neighborhood is equation (2) and Example 2.1, and the lifted composition is Definition 2.2, all on printed p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty exceptional set is allowed. Both background bits are allowed, and a background can evolve after the initial row.",
+      "clause": "line-seed",
+      "conclusion": "This is exactly the union of the two constant-background line-seed families, with unrestricted occurrences of projections.",
+      "definitions": "The admissible letters are the functions constantly false or true, and the coordinate evaluations indexed by Fin k. The set of sites differing from the chosen constant is finite.",
+      "dependencies": "The target imports Mathlib.Data.Set.Finite.Basic and uses Set.Finite on the full set of integer sites that differ from the background.",
+      "hypotheses": "The paper fixes k ≥ 1. The finite-support condition is relative to the chosen constant at time zero.",
+      "nonvacuity": "Either uniform constant row is a legal line seed. The complete witness uses a finite twenty-site word on the zero background.",
+      "quantifiers": "Each integer site must have an admissible letter. One global Boolean background value is chosen for the entire initial configuration.",
+      "scope_and_credit": "Definitions 2.4(a,b) and 2.10–2.12, pp. 9–10, give the integer line, finite deviations, seed alphabet, and background conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 this requires exactly one projection site. For k ≥ 1 distinct coordinate projections have distinct truth tables.",
+      "clause": "simple-seed",
+      "conclusion": "A simple line seed has each coordinate projection exactly once, with constants allowed at the other sites.",
+      "definitions": "Unique existence counts occurrences of whole projection functions within the initial configuration. It imposes no order or spacing.",
+      "dependencies": "The unique-existence binder is over integer sites and uses equality of Boolean-valued functions rather than agreement at one input.",
+      "hypotheses": "The strong universality predicate conjoins Simple with LineSeed, so the alphabet and finite-background requirements still apply.",
+      "nonvacuity": "Placing the k distinct coordinate projections at k successive integer sites and filling all other sites with zero gives a simple line seed.",
+      "quantifiers": "For every coordinate j there is a unique integer site i at which the letter equals the corresponding projection.",
+      "scope_and_credit": "Definitions 2.10–2.11, p. 10, define the full simple family, including the separately described block and spread seeds as special cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural time binder includes zero. Negative sites remain available, and different functions may be reached at different times and sites.",
+      "clause": "orbit-completeness",
+      "conclusion": "Equality of the orbit letter with f at the chosen site and time means all input assignments agree at that same site and time.",
+      "definitions": "Orbit time zero is the initial configuration and the successor applies the same global map. Set.univ here is the type of all k-input letters.",
+      "dependencies": "The target uses its natural recursion for orbit and equality of sets of function-valued letters. No finite time bound occurs in this definition.",
+      "hypotheses": "Completeness is applied to F equal to the lifted line step of the given rule and to a single initial seed P.",
+      "nonvacuity": "There are sixteen whole functions at k = 2. The upstream positive result covers all sixteen, including functions present initially.",
+      "quantifiers": "For a fixed rule and seed, each Boolean function f has some integer site and some natural time, which may depend on f.",
+      "scope_and_credit": "Definition 2.13 and its continuation on pp. 10–11 identify completeness with realization of the entire Boolean function space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Simplicity is unnecessary in the positive half, and no fixed background, interval length, or time horizon is prescribed.",
+      "clause": "unrestricted-existence",
+      "conclusion": "One admissible complete line seed suffices for the positive half of the existential separation in Question 5.6.",
+      "definitions": "Universal conjoins LineSeed and Complete in the scope of one seed binder, with the lifted step determined by the same rule.",
+      "dependencies": "Universal uses the preceding LineSeed, lineStep and Complete definitions. The pinned proof checks a finite coverage witness and transfers it to the line using the light cone.",
+      "hypotheses": "The seed can repeat projections and can have either initial constant background. Completeness concerns the full integer-line orbit.",
+      "nonvacuity": "The zero-background word of four copies of (X,Y,0,0,1) on sites −5 through 14 realizes all sixteen two-input functions by time five.",
+      "quantifiers": "For the chosen φ and k, one existentially chosen line configuration must be an admissible seed and complete for that rule.",
+      "scope_and_credit": "The positive predicate is Definition 2.13 on p. 11. The four-arity proof witness is credited to TrureTuring’s pinned question_5_6 theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The negative clause covers both backgrounds, every projection arrangement, all integer sites and all natural times including zero.",
+      "clause": "negative-strong-clause",
+      "conclusion": "There is a complete unrestricted line seed and every simple line seed for that rule and input count fails completeness. The pinned theorem proves this proposition.",
+      "definitions": "StronglyUniversal is the existence of a line seed satisfying both Simple and Complete. Its negation appears inside the shared outer existential.",
+      "dependencies": "The negative predicate uses the same line seed and orbit definitions as Universal. The pinned proof uses parity-dependent monotonicity for the four-argument rule.",
+      "hypotheses": "The same positive n and k and the same φ govern both predicates. The failing seeds are drawn from the full simple line family.",
+      "nonvacuity": "Simple line seeds exist for k = 2. The signed order excludes XOR at all their sites and times, while XOR occurs in the unrestricted witness.",
+      "quantifiers": "Negating the inner seed existential requires that every line seed satisfying Simple for the same rule and input count be incomplete.",
+      "scope_and_credit": "Question 5.6, p. 24, is posed by Castronuovo, Dennunzio, and Margara. TrureTuring proves the affirmative existence. Question 5.9 separately asks for a simple cyclic witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d21330ae6f06c8188ce3f29fd0b8de85a53f73d785a025b395ed0d17ada8ccfb",
+  "repository": "lean4human/L4H-20261209-095113-8211-CastronuovoDennunzioMargara56LineUniversality",
+  "reviewer_operation": "site-review-RK6NR6BeD-hvy5wzE0_FxXe6gKLv8iUPa-c6LzxxGy4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen README and Target.lean with §2.2, Definitions 2.4 and 2.10–2.13, and the exact Question 5.6 in §5 of arXiv:2610.34096v1. The target retains the positive arities, the ordered pointwise lift on the line, the two admissible constant backgrounds, the initial alphabet, unique projection occurrences in simple seeds, and full-function occurrence from time zero. One shared rule and input count satisfy the existence of a complete unrestricted seed and the exclusion of all complete simple seeds. The paper poses the question. The affirmative TrureTuring declaration and its provenance are recorded at the fixed revision.",
+  "source_digest": "86f2e166c4b259145b75d87cee4f80415e2d34570ef229b59b92147e96a1a600",
+  "target_id": "proposition"
+}
